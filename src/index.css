@@ -1,68 +1,101 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+@import "tailwindcss";
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+@theme {
+  --color-bolna-bg: #000814;
+  --color-bolna-surface: #001029;
+  --color-bolna-card: #0d1a2f;
+  --color-bolna-input: #0a1628;
+  --color-bolna-border: #1a3350;
+  --color-bolna-teal: #7ED6DF;
+  --color-bolna-teal-dark: #0A4847;
+  --color-bolna-teal-muted: #5ab8c2;
+  --font-family-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
 }
 
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}
+/* ── Animations ─────────────────────────────────────── */
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+@keyframes node-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(6px);
   }
-  a:hover {
-    color: #747bff;
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
   }
-  button {
-    background-color: #f9f9f9;
+}
+
+@keyframes edge-flow {
+  to {
+    stroke-dashoffset: -20;
   }
+}
+
+@keyframes toast-in {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes toast-out {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-node-enter {
+  animation: node-enter 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-toast-in {
+  animation: toast-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-toast-out {
+  animation: toast-out 0.2s ease-in both;
+}
+.animate-fade-in {
+  animation: fade-in 0.15s ease-out both;
+}
+.animate-fade-scale-in {
+  animation: fade-scale-in 0.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ── React Flow dark overrides ──────────────────────── */
+
+.react-flow__edge.selected path,
+.react-flow__edge:hover path {
+  stroke-dasharray: 8 4;
+  animation: edge-flow 0.6s linear infinite;
+}
+
+/* Make RF controls match the dark theme */
+.react-flow__controls {
+  border: 1px solid #1a3350 !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+.react-flow__controls button {
+  background: #0d1a2f !important;
+  border-color: #1a3350 !important;
+  color: #94a3b8 !important;
+  fill: #94a3b8 !important;
+}
+.react-flow__controls button:hover {
+  background: #1a3350 !important;
+  color: #7ED6DF !important;
+  fill: #7ED6DF !important;
+}
+
+/* Minimap dark */
+.react-flow__minimap {
+  background: #001029 !important;
+  border: 1px solid #1a3350 !important;
+  border-radius: 8px !important;
 }
